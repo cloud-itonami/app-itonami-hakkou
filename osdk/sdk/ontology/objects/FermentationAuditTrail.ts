@@ -17,44 +17,44 @@ import type {
 
 export namespace FermentationAuditTrail {
   export type PropertyKeys =
-    | 'actorDid'
-    | 'batchId'
-    | 'co2Digest'
+    | 'actorId'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'emittedAt'
+    | 'entityId'
     | 'eventKind'
     | 'executionMode'
-    | 'executionPlane'
-    | 'fermentId'
     | 'governanceStatus'
-    | 'nextStatus'
-    | 'previousStatus'
-    | 'trailId'
+    | 'isImmutable'
+    | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fermentRun: $SingleLinkAccessor<FermentRun>;
+    readonly generatingRun: $SingleLinkAccessor<FermentRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'ActorId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly actorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Co2Digest'
+     *   display name: 'CreatedAt'
      */
-    readonly co2Digest: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +64,9 @@ export namespace FermentationAuditTrail {
     /**
      *   property status: active
      *
-     *   display name: 'EmittedAt'
+     *   display name: 'EntityId'
      */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,39 +82,39 @@ export namespace FermentationAuditTrail {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentId'
-     */
-    readonly fermentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextStatus'
+     *   display name: 'IsImmutable'
      */
-    readonly nextStatus: $PropType['string'] | undefined;
+    readonly isImmutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreviousStatus'
+     *   display name: 'OccurredAt'
      */
-    readonly previousStatus: $PropType['string'] | undefined;
+    readonly occurredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrailId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly trailId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +142,16 @@ export interface FermentationAuditTrail extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FermentationAuditTrail';
-  primaryKeyApiName: 'trailId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FermentationAuditTrail.ObjectSet;
     props: FermentationAuditTrail.Props;
     linksType: FermentationAuditTrail.Links;
     strictProps: FermentationAuditTrail.StrictProps;
-    requiredProps: 'trailId';
+    requiredProps: 'entityId';
     apiName: 'FermentationAuditTrail';
-    description: 'Immutable write-only CO2 audit trail emitted on every Hakkou batch creation, fermentation start, or one-way status transition.';
+    description: 'An append-only audit record capturing state transitions and events within the fermentation pipeline.';
     displayName: 'Fermentation Audit Trail';
     icon: {
       type: 'blueprint';
@@ -160,36 +160,36 @@ export interface FermentationAuditTrail extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fermentRun: $ObjectMetadata.Link<FermentRun, false>;
+      generatingRun: $ObjectMetadata.Link<FermentRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'trailId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'ActorId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      actorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Co2Digest'
+       *   display name: 'CreatedAt'
        */
-      co2Digest: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +199,9 @@ export interface FermentationAuditTrail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmittedAt'
+       *   display name: 'EntityId'
        */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +217,39 @@ export interface FermentationAuditTrail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentId'
-       */
-      fermentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextStatus'
+       *   display name: 'IsImmutable'
        */
-      nextStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreviousStatus'
+       *   display name: 'OccurredAt'
        */
-      previousStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrailId'
+       *   display name: 'OntologyVerificationState'
        */
-      trailId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +259,7 @@ export interface FermentationAuditTrail extends $ObjectTypeDefinition {
     };
     rid: 'ri.FermentationAuditTrail';
     status: 'ACTIVE';
-    titleProperty: 'eventKind';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +269,7 @@ export const FermentationAuditTrail = {
   type: 'object',
   apiName: 'FermentationAuditTrail',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'trailId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FermentationAuditTrail',

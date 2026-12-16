@@ -2,7 +2,7 @@
   "actionTypes": {
     "evaluate-hakkou-charter-gate": {
       "apiName": "evaluate-hakkou-charter-gate",
-      "description": "",
+      "description": "Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.",
       "displayName": "Evaluate Hakkou Charter Gate",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -26,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -65,116 +83,6 @@
             }
           }
         },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "failureReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FailureReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "HK1",
-                    "value": "HK1"
-                  },
-                  {
-                    "displayName": "HK2",
-                    "value": "HK2"
-                  },
-                  {
-                    "displayName": "HK3",
-                    "value": "HK3"
-                  },
-                  {
-                    "displayName": "HK4",
-                    "value": "HK4"
-                  },
-                  {
-                    "displayName": "HK5",
-                    "value": "HK5"
-                  },
-                  {
-                    "displayName": "HK6",
-                    "value": "HK6"
-                  },
-                  {
-                    "displayName": "HK7",
-                    "value": "HK7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateTitle",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -210,13 +118,40 @@
             }
           }
         },
-        "invariantSummary": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvariantSummary",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -235,25 +170,7 @@
           "description": "",
           "displayName": "Verdict",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         }
       },
       "rid": "ri.action.evaluate-hakkou-charter-gate",
@@ -261,7 +178,7 @@
     },
     "record-hakkou-gate-receipt": {
       "apiName": "record-hakkou-gate-receipt",
-      "description": "",
+      "description": "Records an immutable receipt capturing the outcome of a charter gate evaluation.",
       "displayName": "Record Hakkou Gate Receipt",
       "operations": [
         {
@@ -270,352 +187,14 @@
         }
       ],
       "parameters": {
-        "actor": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Actor",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
-        },
-        "dryRunDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DryRunDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "HK1",
-                    "value": "HK1"
-                  },
-                  {
-                    "displayName": "HK2",
-                    "value": "HK2"
-                  },
-                  {
-                    "displayName": "HK3",
-                    "value": "HK3"
-                  },
-                  {
-                    "displayName": "HK4",
-                    "value": "HK4"
-                  },
-                  {
-                    "displayName": "HK5",
-                    "value": "HK5"
-                  },
-                  {
-                    "displayName": "HK6",
-                    "value": "HK6"
-                  },
-                  {
-                    "displayName": "HK7",
-                    "value": "HK7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "receiptId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReceiptId",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RecordedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetId",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.record-hakkou-gate-receipt",
-      "status": "ACTIVE"
-    },
-    "register-fermentation-batch": {
-      "apiName": "register-fermentation-batch",
-      "description": "",
-      "displayName": "Register Fermentation Batch",
-      "operations": [
-        {
-          "objectTypeApiName": "FermentationBatch",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "batchDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchRkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "pending",
-                    "value": "pending"
-                  },
-                  {
-                    "displayName": "running",
-                    "value": "running"
-                  },
-                  {
-                    "displayName": "done",
-                    "value": "done"
-                  },
-                  {
-                    "displayName": "failed",
-                    "value": "failed"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "batchType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchType",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "sake",
-                    "value": "sake"
-                  },
-                  {
-                    "displayName": "miso",
-                    "value": "miso"
-                  },
-                  {
-                    "displayName": "koji",
-                    "value": "koji"
-                  },
-                  {
-                    "displayName": "vinegar",
-                    "value": "vinegar"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "createdAt": {
           "dataType": {
@@ -635,6 +214,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -697,40 +285,49 @@
             }
           }
         },
-        "irreversibleOneWay": {
+        "isFinalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IrreversibleOneWay",
+          "displayName": "IsFinalized",
           "required": true,
           "typeClasses": []
         },
-        "localOnlyStorageKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocalOnlyStorageKey",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "startDate": {
+        "receiptDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StartDate",
+          "displayName": "ReceiptDigest",
           "required": true,
           "typeClasses": []
         },
-        "targetEndDate": {
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetEndDate",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -739,7 +336,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -752,35 +349,44 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-fermentation-batch",
+      "rid": "ri.action.record-hakkou-gate-receipt",
       "status": "ACTIVE"
     },
-    "start-ferment-run": {
-      "apiName": "start-ferment-run",
-      "description": "",
-      "displayName": "Start Ferment Run",
+    "register-fermentation-batch": {
+      "apiName": "register-fermentation-batch",
+      "description": "Registers a new koke-fixed glucose batch for fermentation processing.",
+      "displayName": "Register Fermentation Batch",
       "operations": [
         {
-          "objectTypeApiName": "FermentRun",
+          "objectTypeApiName": "FermentationBatch",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "agentDid": {
+        "batchLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentDid",
+          "displayName": "BatchLabel",
           "required": true,
           "typeClasses": []
         },
-        "batchId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatchId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -793,12 +399,12 @@
           "required": true,
           "typeClasses": []
         },
-        "errorReason": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ErrorReason",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -821,68 +427,6 @@
                   {
                     "displayName": "VALIDATE_AND_EXECUTE",
                     "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fermentDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentRkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "pending",
-                    "value": "pending"
-                  },
-                  {
-                    "displayName": "running",
-                    "value": "running"
-                  },
-                  {
-                    "displayName": "done",
-                    "value": "done"
-                  },
-                  {
-                    "displayName": "failed",
-                    "value": "failed"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -933,99 +477,42 @@
           "description": "",
           "displayName": "InputKind",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "text",
-                    "value": "text"
-                  },
-                  {
-                    "displayName": "record",
-                    "value": "record"
-                  },
-                  {
-                    "displayName": "stream",
-                    "value": "stream"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "inputRef": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InputRef",
-          "required": true,
           "typeClasses": []
         },
-        "outputKind": {
+        "isActive": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "OutputKind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "summary",
-                    "value": "summary"
-                  },
-                  {
-                    "displayName": "embedding",
-                    "value": "embedding"
-                  },
-                  {
-                    "displayName": "graph-fragment",
-                    "value": "graph-fragment"
-                  },
-                  {
-                    "displayName": "classification",
-                    "value": "classification"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "resultRef": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ResultRef",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
           "typeClasses": []
         },
-        "sourceFixationDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceFixationDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "startedAt": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RegisteredAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1034,7 +521,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -1045,55 +532,37 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "writeOnlyIrreversible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "WriteOnlyIrreversible",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.start-ferment-run",
+      "rid": "ri.action.register-fermentation-batch",
       "status": "ACTIVE"
     },
-    "transition-ferment-status": {
-      "apiName": "transition-ferment-status",
-      "description": "",
-      "displayName": "Transition Ferment Status",
+    "start-ferment-run": {
+      "apiName": "start-ferment-run",
+      "description": "Initiates a new ferment run within an active batch, converting glucose to structured ethanol.",
+      "displayName": "Start Ferment Run",
       "operations": [
         {
-          "objectTypeApiName": "FermentationAuditTrail",
+          "objectTypeApiName": "FermentRun",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "batchId": {
+        "createdAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "BatchId",
-          "required": true,
-          "typeClasses": []
-        },
-        "co2Digest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Co2Digest",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -1106,49 +575,14 @@
           "required": true,
           "typeClasses": []
         },
-        "emittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EmittedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventKind": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventKind",
+          "displayName": "EntityId",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "batch-registered",
-                    "value": "batch-registered"
-                  },
-                  {
-                    "displayName": "ferment-started",
-                    "value": "ferment-started"
-                  },
-                  {
-                    "displayName": "status-transition",
-                    "value": "status-transition"
-                  },
-                  {
-                    "displayName": "charter-gate-evaluated",
-                    "value": "charter-gate-evaluated"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
         "executionMode": {
           "dataType": {
@@ -1176,42 +610,6 @@
               }
             }
           }
-        },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fermentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentId",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -1248,12 +646,135 @@
             }
           }
         },
-        "nextStatus": {
+        "isIrreversible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsIrreversible",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NextStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputKind",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.start-ferment-run",
+      "status": "ACTIVE"
+    },
+    "transition-ferment-status": {
+      "apiName": "transition-ferment-status",
+      "description": "Updates the status of an in-progress ferment run (e.g. from in-progress to completed or failed).",
+      "displayName": "Transition Ferment Status",
+      "operations": [
+        {
+          "objectTypeApiName": "FermentRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -1261,20 +782,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "pending",
-                    "value": "pending"
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
                   },
                   {
-                    "displayName": "running",
-                    "value": "running"
-                  },
-                  {
-                    "displayName": "done",
-                    "value": "done"
-                  },
-                  {
-                    "displayName": "failed",
-                    "value": "failed"
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -1283,12 +796,12 @@
             }
           }
         },
-        "previousStatus": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreviousStatus",
+          "displayName": "GovernanceStatus",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -1296,20 +809,20 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "pending",
-                    "value": "pending"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "running",
-                    "value": "running"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "done",
-                    "value": "done"
+                    "displayName": "recorded",
+                    "value": "recorded"
                   },
                   {
-                    "displayName": "failed",
-                    "value": "failed"
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -1318,13 +831,67 @@
             }
           }
         },
-        "trailId": {
+        "isIrreversible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsIrreversible",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrailId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputKind",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -1343,117 +910,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "HakkouGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "HakkouGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-hakkou (Hakkou 発酵) objects governed under charter gates HK1-HK7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Hakkou Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HakkouGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.HakkouGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FermentRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1462,36 +1021,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "batch",
+          "apiName": "parentBatch",
           "cardinality": "ONE",
-          "displayName": "Batch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.FermentationBatch.batch-to-ferment-runs.FermentRun",
+          "displayName": "parentBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FermentationBatch.batch-contains-ferment-run.FermentRun",
           "objectTypeApiName": "FermentationBatch",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "auditTrails",
-          "cardinality": "MANY",
-          "displayName": "Audit Trail",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-audit-trails.FermentationAuditTrail",
-          "objectTypeApiName": "FermentationAuditTrail",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "vascularFlows",
-          "cardinality": "MANY",
-          "displayName": "Vascular Flow",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-vascular-flows.VascularFlowLink",
-          "objectTypeApiName": "VascularFlowLink",
           "status": "ACTIVE"
         },
         {
           "apiName": "charterGates",
           "cardinality": "MANY",
-          "displayName": "Charter Gate",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-charter-gates.HakkouCharterGate",
+          "displayName": "charterGates",
+          "linkTypeRid": "ri.FermentRun.ferment-run-requires-charter-gate.HakkouCharterGate",
           "objectTypeApiName": "HakkouCharterGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditTrails",
+          "cardinality": "MANY",
+          "displayName": "auditTrails",
+          "linkTypeRid": "ri.FermentRun.ferment-run-generates-audit-trail.FermentationAuditTrail",
+          "objectTypeApiName": "FermentationAuditTrail",
           "status": "ACTIVE"
         }
       ],
@@ -1499,7 +1050,7 @@
         "aliases": [],
         "apiName": "FermentRun",
         "datasources": [],
-        "description": "Irreversible write-only fermentation run (cloud.itonami.hakkou.ferment) transforming fixed koke signals (glucose) into structured knowledge (ethanol) for ki absorption.",
+        "description": "An individual fermentation execution within a batch, tracking the irreversible conversion of glucose to ethanol.",
         "displayName": "Ferment Run",
         "icon": {
           "color": "#2D72D2",
@@ -1507,26 +1058,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "fermentId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentDid",
-            "rid": "ri.FermentRun.agentDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FermentRun.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "BatchId",
-            "rid": "ri.FermentRun.batchId",
+            "displayName": "CreatedAt",
+            "rid": "ri.FermentRun.createdAt",
             "status": {
               "type": "active"
             },
@@ -1545,12 +1096,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "errorReason": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ErrorReason",
-            "rid": "ri.FermentRun.errorReason",
+            "displayName": "EntityId",
+            "rid": "ri.FermentRun.entityId",
             "status": {
               "type": "active"
             },
@@ -1569,54 +1120,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fermentDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentDid",
-            "rid": "ri.FermentRun.fermentDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentId",
-            "rid": "ri.FermentRun.fermentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentRkey",
-            "rid": "ri.FermentRun.fermentRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentStatus",
-            "rid": "ri.FermentRun.fermentStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1629,24 +1132,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputKind": {
+          "isIrreversible": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "InputKind",
-            "rid": "ri.FermentRun.inputKind",
+            "displayName": "IsIrreversible",
+            "rid": "ri.FermentRun.isIrreversible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InputRef",
-            "rid": "ri.FermentRun.inputRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FermentRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1665,24 +1168,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resultRef": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResultRef",
-            "rid": "ri.FermentRun.resultRef",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceFixationDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceFixationDid",
-            "rid": "ri.FermentRun.sourceFixationDid",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FermentRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1695,6 +1186,18 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.FermentRun.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.FermentRun.status",
             "status": {
               "type": "active"
             },
@@ -1724,30 +1227,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "writeOnlyIrreversible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WriteOnlyIrreversible",
-            "rid": "ri.FermentRun.writeOnlyIrreversible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FermentRun",
         "status": "ACTIVE",
-        "titleProperty": "fermentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FermentationAuditTrail": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1756,11 +1247,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "fermentRun",
+          "apiName": "generatingRun",
           "cardinality": "ONE",
-          "displayName": "Ferment Run",
-          "foreignKeyPropertyApiName": "fermentId",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-audit-trails.FermentationAuditTrail",
+          "displayName": "generatingRun",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FermentRun.ferment-run-generates-audit-trail.FermentationAuditTrail",
           "objectTypeApiName": "FermentRun",
           "status": "ACTIVE"
         }
@@ -1769,7 +1260,7 @@
         "aliases": [],
         "apiName": "FermentationAuditTrail",
         "datasources": [],
-        "description": "Immutable write-only CO2 audit trail emitted on every Hakkou batch creation, fermentation start, or one-way status transition.",
+        "description": "An append-only audit record capturing state transitions and events within the fermentation pipeline.",
         "displayName": "Fermentation Audit Trail",
         "icon": {
           "color": "#2D72D2",
@@ -1777,38 +1268,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "trailId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
+          "actorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.FermentationAuditTrail.actorDid",
+            "displayName": "ActorId",
+            "rid": "ri.FermentationAuditTrail.actorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.FermentationAuditTrail.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FermentationAuditTrail.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "co2Digest": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Co2Digest",
-            "rid": "ri.FermentationAuditTrail.co2Digest",
+            "displayName": "CreatedAt",
+            "rid": "ri.FermentationAuditTrail.createdAt",
             "status": {
               "type": "active"
             },
@@ -1827,12 +1318,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emittedAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EmittedAt",
-            "rid": "ri.FermentationAuditTrail.emittedAt",
+            "displayName": "EntityId",
+            "rid": "ri.FermentationAuditTrail.entityId",
             "status": {
               "type": "active"
             },
@@ -1863,30 +1354,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.FermentationAuditTrail.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentId",
-            "rid": "ri.FermentationAuditTrail.fermentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1899,36 +1366,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nextStatus": {
+          "isImmutable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "NextStatus",
-            "rid": "ri.FermentationAuditTrail.nextStatus",
+            "displayName": "IsImmutable",
+            "rid": "ri.FermentationAuditTrail.isImmutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "previousStatus": {
+          "occurredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PreviousStatus",
-            "rid": "ri.FermentationAuditTrail.previousStatus",
+            "displayName": "OccurredAt",
+            "rid": "ri.FermentationAuditTrail.occurredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trailId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrailId",
-            "rid": "ri.FermentationAuditTrail.trailId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FermentationAuditTrail.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FermentationAuditTrail.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FermentationAuditTrail.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1950,14 +1441,14 @@
         },
         "rid": "ri.FermentationAuditTrail",
         "status": "ACTIVE",
-        "titleProperty": "eventKind"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FermentationBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1968,9 +1459,35 @@
         {
           "apiName": "fermentRuns",
           "cardinality": "MANY",
-          "displayName": "Ferment Run",
-          "linkTypeRid": "ri.FermentationBatch.batch-to-ferment-runs.FermentRun",
+          "displayName": "fermentRuns",
+          "linkTypeRid": "ri.FermentationBatch.batch-contains-ferment-run.FermentRun",
           "objectTypeApiName": "FermentRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vascularFlowLinks",
+          "cardinality": "MANY",
+          "displayName": "vascularFlowLinks",
+          "linkTypeRid": "ri.FermentationBatch.batch-feeds-vascular-flow.VascularFlowLink",
+          "objectTypeApiName": "VascularFlowLink",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakkou-fermentation-to-repository-anchor.FermentationBatch",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakkou-fermentation-to-canonical-parent.FermentationBatch",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1978,7 +1495,7 @@
         "aliases": [],
         "apiName": "FermentationBatch",
         "datasources": [],
-        "description": "Local fermentation batch record (cloud.itonami.hakkou.batch) stored under itonami.hakkou.v1 with irreversible one-way status progression.",
+        "description": "A registered batch of koke-fixed glucose input awaiting or undergoing hakkou fermentation.",
         "displayName": "Fermentation Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1986,62 +1503,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "batchId",
+        "primaryKey": "entityId",
         "properties": {
-          "batchDid": {
+          "batchLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchDid",
-            "rid": "ri.FermentationBatch.batchDid",
+            "displayName": "BatchLabel",
+            "rid": "ri.FermentationBatch.batchLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.FermentationBatch.batchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "batchRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BatchRkey",
-            "rid": "ri.FermentationBatch.batchRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "batchStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BatchStatus",
-            "rid": "ri.FermentationBatch.batchStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "batchType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BatchType",
-            "rid": "ri.FermentationBatch.batchType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FermentationBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2072,6 +1553,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FermentationBatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2096,48 +1589,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "irreversibleOneWay": {
+          "inputKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputKind",
+            "rid": "ri.FermentationBatch.inputKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IrreversibleOneWay",
-            "rid": "ri.FermentationBatch.irreversibleOneWay",
+            "displayName": "IsActive",
+            "rid": "ri.FermentationBatch.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localOnlyStorageKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocalOnlyStorageKey",
-            "rid": "ri.FermentationBatch.localOnlyStorageKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FermentationBatch.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startDate": {
+          "registeredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "StartDate",
-            "rid": "ri.FermentationBatch.startDate",
+            "displayName": "RegisteredAt",
+            "rid": "ri.FermentationBatch.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetEndDate": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetEndDate",
-            "rid": "ri.FermentationBatch.targetEndDate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FermentationBatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2171,14 +1676,14 @@
         },
         "rid": "ri.FermentationBatch",
         "status": "ACTIVE",
-        "titleProperty": "batchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HakkouCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2187,19 +1692,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "fermentRun",
+          "apiName": "requiredByRun",
           "cardinality": "ONE",
-          "displayName": "Ferment Run",
-          "foreignKeyPropertyApiName": "fermentId",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-charter-gates.HakkouCharterGate",
+          "displayName": "requiredByRun",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FermentRun.ferment-run-requires-charter-gate.HakkouCharterGate",
           "objectTypeApiName": "FermentRun",
           "status": "ACTIVE"
         },
         {
           "apiName": "gateReceipts",
           "cardinality": "MANY",
-          "displayName": "Gate Receipt",
-          "linkTypeRid": "ri.HakkouCharterGate.charter-gate-to-gate-receipts.HakkouGateReceipt",
+          "displayName": "gateReceipts",
+          "linkTypeRid": "ri.HakkouCharterGate.charter-gate-produces-receipt.HakkouGateReceipt",
           "objectTypeApiName": "HakkouGateReceipt",
           "status": "ACTIVE"
         }
@@ -2208,7 +1713,7 @@
         "aliases": [],
         "apiName": "HakkouCharterGate",
         "datasources": [],
-        "description": "Fail-closed domain charter gate (HK1-HK7) enforcing irreversible fermentation, ADR-2608130100 Green-Cross zero egress, ADR-0093 Credential Cards isolation, port 8788 isolation, KOTOBA-159 static host-info, vendor pins, and CO2 audit integrity.",
+        "description": "A governance gate that validates whether a ferment run may proceed under the domain charter.",
         "displayName": "Hakkou Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -2216,14 +1721,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.HakkouCharterGate.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HakkouCharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.HakkouCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -2236,6 +1753,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HakkouCharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HakkouCharterGate.entityId",
             "status": {
               "type": "active"
             },
@@ -2266,78 +1795,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.HakkouCharterGate.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.HakkouCharterGate.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentId",
-            "rid": "ri.HakkouCharterGate.fermentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.HakkouCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.HakkouCharterGate.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateTitle",
-            "rid": "ri.HakkouCharterGate.gateTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2350,12 +1807,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantSummary": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvariantSummary",
-            "rid": "ri.HakkouCharterGate.invariantSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HakkouCharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HakkouCharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.HakkouCharterGate.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HakkouCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2389,14 +1882,14 @@
         },
         "rid": "ri.HakkouCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HakkouGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2405,11 +1898,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "charterGate",
+          "apiName": "producingGate",
           "cardinality": "ONE",
-          "displayName": "Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.HakkouCharterGate.charter-gate-to-gate-receipts.HakkouGateReceipt",
+          "displayName": "producingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HakkouCharterGate.charter-gate-produces-receipt.HakkouGateReceipt",
           "objectTypeApiName": "HakkouCharterGate",
           "status": "ACTIVE"
         }
@@ -2418,7 +1911,7 @@
         "aliases": [],
         "apiName": "HakkouGateReceipt",
         "datasources": [],
-        "description": "Verifiable admission and execution receipt for a Hakkou charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "description": "An immutable receipt recording the outcome of a charter gate evaluation.",
         "displayName": "Hakkou Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -2426,26 +1919,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
-          "actor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Actor",
-            "rid": "ri.HakkouGateReceipt.actor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HakkouGateReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunDigest": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DryRunDigest",
-            "rid": "ri.HakkouGateReceipt.dryRunDigest",
+            "displayName": "CreatedAt",
+            "rid": "ri.HakkouGateReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -2464,48 +1957,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HakkouGateReceipt.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.HakkouGateReceipt.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.HakkouGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.HakkouGateReceipt.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.HakkouGateReceipt.gateId",
             "status": {
               "type": "active"
             },
@@ -2524,12 +1993,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptId": {
+          "isFinalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFinalized",
+            "rid": "ri.HakkouGateReceipt.isFinalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiptId",
-            "rid": "ri.HakkouGateReceipt.receiptId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HakkouGateReceipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptDigest",
+            "rid": "ri.HakkouGateReceipt.receiptDigest",
             "status": {
               "type": "active"
             },
@@ -2548,12 +2041,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.HakkouGateReceipt.targetId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HakkouGateReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HakkouGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2571,30 +2076,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.HakkouGateReceipt.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HakkouGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VascularFlowLink": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HakkouGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2603,12 +2096,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "fermentRun",
+          "apiName": "feedingBatch",
           "cardinality": "ONE",
-          "displayName": "Ferment Run",
-          "foreignKeyPropertyApiName": "fermentId",
-          "linkTypeRid": "ri.FermentRun.ferment-run-to-vascular-flows.VascularFlowLink",
-          "objectTypeApiName": "FermentRun",
+          "displayName": "feedingBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FermentationBatch.batch-feeds-vascular-flow.VascularFlowLink",
+          "objectTypeApiName": "FermentationBatch",
           "status": "ACTIVE"
         }
       ],
@@ -2616,7 +2109,7 @@
         "aliases": [],
         "apiName": "VascularFlowLink",
         "datasources": [],
-        "description": "Bonsai vascular flow lineage linking upstream koke fixation (glucose), hakkou fermentation, and downstream ki absorption (ethanol) with strict local storage isolation.",
+        "description": "A structural link representing the flow of signal (glucose→ethanol) between fermentation stages in the koke→hakkou→ki pipeline.",
         "displayName": "Vascular Flow Link",
         "icon": {
           "color": "#2D72D2",
@@ -2624,38 +2117,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "flowId",
+        "primaryKey": "entityId",
         "properties": {
-          "crossAppDirectWritePermitted": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CrossAppDirectWritePermitted",
-            "rid": "ri.VascularFlowLink.crossAppDirectWritePermitted",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VascularFlowLink.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentActor": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CurrentActor",
-            "rid": "ri.VascularFlowLink.currentActor",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "downstreamActor": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DownstreamActor",
-            "rid": "ri.VascularFlowLink.downstreamActor",
+            "displayName": "CreatedAt",
+            "rid": "ri.VascularFlowLink.createdAt",
             "status": {
               "type": "active"
             },
@@ -2674,6 +2155,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VascularFlowLink.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "establishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EstablishedAt",
+            "rid": "ri.VascularFlowLink.establishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2686,24 +2191,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fermentId": {
+          "flowDirection": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FermentId",
-            "rid": "ri.VascularFlowLink.fermentId",
+            "displayName": "FlowDirection",
+            "rid": "ri.VascularFlowLink.flowDirection",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowId": {
+          "flowVolume": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "FlowId",
-            "rid": "ri.VascularFlowLink.flowId",
+            "displayName": "FlowVolume",
+            "rid": "ri.VascularFlowLink.flowVolume",
             "status": {
               "type": "active"
             },
@@ -2722,48 +2227,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceFixationDid": {
+          "isSealed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceFixationDid",
-            "rid": "ri.VascularFlowLink.sourceFixationDid",
+            "displayName": "IsSealed",
+            "rid": "ri.VascularFlowLink.isSealed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stageTransition": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StageTransition",
-            "rid": "ri.VascularFlowLink.stageTransition",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VascularFlowLink.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAbsorptionRef": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAbsorptionRef",
-            "rid": "ri.VascularFlowLink.targetAbsorptionRef",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VascularFlowLink.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "upstreamActor": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "UpstreamActor",
-            "rid": "ri.VascularFlowLink.upstreamActor",
+            "displayName": "UpdatedAt",
+            "rid": "ri.VascularFlowLink.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2781,13 +2286,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
+          }
+        },
+        "rid": "ri.VascularFlowLink",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkouFermentationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hakkouFermentationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hakkou-fermentation-to-repository-anchor.FermentationBatch",
+          "objectTypeApiName": "FermentationBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.VascularFlowLink.verifiedAt",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2795,59 +2357,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.VascularFlowLink",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "stageTransition"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hakkouFermentationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hakkouFermentationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hakkou-fermentation-to-canonical-parent.FermentationBatch",
+          "objectTypeApiName": "FermentationBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "cloudItonamiHakkou",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-hakkou (Hakkou 発酵): local fermentation batches, irreversible ferment runs, immutable CO2 audit trails, koke->hakkou->ki Bonsai vascular flows, HK1-HK7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
-    "displayName": "Hakkou Fermentation Pipeline Ontology",
-    "rid": "ri.ontology.main.ontology.cloud-itonami-hakkou-v1"
+    "apiName": "cloudItonamiAppItonamiHakkou",
+    "description": "Ontology for tracking fermentation batches, runs, governance gates, audit trails, and vascular flow links in the koke→hakkou→ki signal transformation pipeline.",
+    "displayName": "Hakkou Fermentation Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakkou-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

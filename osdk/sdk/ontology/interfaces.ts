@@ -1,1 +1,1 @@
-export { HakkouGovernedArtifact } from './interfaces/HakkouGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

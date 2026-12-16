@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FermentRun } from './FermentRun.js';
+import type { VascularFlowLink } from './VascularFlowLink.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,57 +20,41 @@ import type {
 
 export namespace FermentationBatch {
   export type PropertyKeys =
-    | 'batchDid'
-    | 'batchId'
-    | 'batchRkey'
-    | 'batchStatus'
-    | 'batchType'
+    | 'batchLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'irreversibleOneWay'
-    | 'localOnlyStorageKey'
-    | 'startDate'
-    | 'targetEndDate'
+    | 'inputKind'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fermentRuns: FermentRun.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly vascularFlowLinks: VascularFlowLink.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchDid'
+     *   display name: 'BatchLabel'
      */
-    readonly batchDid: $PropType['string'] | undefined;
+    readonly batchLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatchRkey'
-     */
-    readonly batchRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatchStatus'
-     */
-    readonly batchStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatchType'
-     */
-    readonly batchType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,6 +70,12 @@ export namespace FermentationBatch {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -95,27 +88,33 @@ export namespace FermentationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IrreversibleOneWay'
+     *   display name: 'InputKind'
      */
-    readonly irreversibleOneWay: $PropType['boolean'] | undefined;
+    readonly inputKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'IsActive'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startDate: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetEndDate'
+     *   display name: 'RegisteredAt'
      */
-    readonly targetEndDate: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -149,16 +148,16 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FermentationBatch';
-  primaryKeyApiName: 'batchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FermentationBatch.ObjectSet;
     props: FermentationBatch.Props;
     linksType: FermentationBatch.Links;
     strictProps: FermentationBatch.StrictProps;
-    requiredProps: 'batchId';
+    requiredProps: 'entityId';
     apiName: 'FermentationBatch';
-    description: 'Local fermentation batch record (cloud.itonami.hakkou.batch) stored under itonami.hakkou.v1 with irreversible one-way status progression.';
+    description: 'A registered batch of koke-fixed glucose input awaiting or undergoing hakkou fermentation.';
     displayName: 'Fermentation Batch';
     icon: {
       type: 'blueprint';
@@ -167,48 +166,33 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fermentRuns: $ObjectMetadata.Link<FermentRun, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      vascularFlowLinks: $ObjectMetadata.Link<VascularFlowLink, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchDid'
+       *   display name: 'BatchLabel'
        */
-      batchDid: $PropertyDef<'string', 'nullable', 'single'>;
+      batchLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatchRkey'
-       */
-      batchRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatchStatus'
-       */
-      batchStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatchType'
-       */
-      batchType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,6 +208,12 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -236,27 +226,33 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IrreversibleOneWay'
+       *   display name: 'InputKind'
        */
-      irreversibleOneWay: $PropertyDef<'boolean', 'nullable', 'single'>;
+      inputKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'IsActive'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'OntologyVerificationState'
        */
-      startDate: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetEndDate'
+       *   display name: 'RegisteredAt'
        */
-      targetEndDate: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -272,7 +268,7 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
     };
     rid: 'ri.FermentationBatch';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +278,7 @@ export const FermentationBatch = {
   type: 'object',
   apiName: 'FermentationBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FermentationBatch',

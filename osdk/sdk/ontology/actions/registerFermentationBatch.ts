@@ -11,34 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerFermentationBatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchDid: {
-      displayName: 'BatchDid';
+    batchLabel: {
+      displayName: 'BatchLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    batchRkey: {
-      displayName: 'BatchRkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    batchStatus: {
-      displayName: 'BatchStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    batchType: {
-      displayName: 'BatchType';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,6 +35,12 @@ export namespace registerFermentationBatch {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,34 +53,40 @@ export namespace registerFermentationBatch {
       nullable: false;
       type: 'string';
     };
-    irreversibleOneWay: {
-      displayName: 'IrreversibleOneWay';
+    inputKind: {
+      displayName: 'InputKind';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
-    localOnlyStorageKey: {
-      displayName: 'LocalOnlyStorageKey';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    startDate: {
-      displayName: 'StartDate';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    targetEndDate: {
-      displayName: 'TargetEndDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -103,40 +97,44 @@ export namespace registerFermentationBatch {
     };
   };
 
+  /**
+   * Registers a new koke-fixed glucose batch for fermentation processing.
+   */
   export interface Params {
-    readonly batchDid: ActionParam.PrimitiveType<'string'>;
+    readonly batchLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
-
-    readonly batchRkey: ActionParam.PrimitiveType<'string'>;
-
-    readonly batchStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly batchType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly irreversibleOneWay: ActionParam.PrimitiveType<'boolean'>;
+    readonly inputKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly localOnlyStorageKey: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly startDate: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetEndDate: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Registers a new koke-fixed glucose batch for fermentation processing.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFermentationBatch.Params,
       options?: OP,
@@ -150,27 +148,31 @@ export namespace registerFermentationBatch {
 }
 
 /**
+ * Registers a new koke-fixed glucose batch for fermentation processing.
  *
- * @param {ActionParam.PrimitiveType<"string">} batchDid
- * @param {ActionParam.PrimitiveType<"string">} batchId
- * @param {ActionParam.PrimitiveType<"string">} batchRkey
- * @param {ActionParam.PrimitiveType<"string">} batchStatus
- * @param {ActionParam.PrimitiveType<"string">} batchType
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} batchLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} irreversibleOneWay
- * @param {ActionParam.PrimitiveType<"string">} localOnlyStorageKey
- * @param {ActionParam.PrimitiveType<"string">} startDate
- * @param {ActionParam.PrimitiveType<"string">} targetEndDate
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * @param {ActionParam.PrimitiveType<"string">} inputKind
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFermentationBatch extends ActionDefinition<registerFermentationBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFermentationBatch';
-    description: '';
+    description: 'Registers a new koke-fixed glucose batch for fermentation processing.';
     displayName: 'Register Fermentation Batch';
     modifiedEntities: {
       FermentationBatch: {

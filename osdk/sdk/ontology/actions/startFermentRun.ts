@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startFermentRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentDid: {
-      displayName: 'AgentDid';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,8 +29,8 @@ export namespace startFermentRun {
       nullable: false;
       type: 'boolean';
     };
-    errorReason: {
-      displayName: 'ErrorReason';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,46 +41,22 @@ export namespace startFermentRun {
       nullable: false;
       type: 'string';
     };
-    fermentDid: {
-      displayName: 'FermentDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    fermentId: {
-      displayName: 'FermentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    fermentRkey: {
-      displayName: 'FermentRkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    fermentStatus: {
-      displayName: 'FermentStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    inputKind: {
-      displayName: 'InputKind';
+    isIrreversible: {
+      displayName: 'IsIrreversible';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
-    inputRef: {
-      displayName: 'InputRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     outputKind: {
@@ -89,16 +65,10 @@ export namespace startFermentRun {
       nullable: false;
       type: 'string';
     };
-    resultRef: {
-      displayName: 'ResultRef';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceFixationDid: {
-      displayName: 'SourceFixationDid';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     startedAt: {
@@ -107,10 +77,16 @@ export namespace startFermentRun {
       nullable: false;
       type: 'timestamp';
     };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -119,56 +95,46 @@ export namespace startFermentRun {
       nullable: false;
       type: 'string';
     };
-    writeOnlyIrreversible: {
-      displayName: 'WriteOnlyIrreversible';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
+  /**
+   * Initiates a new ferment run within an active batch, converting glucose to structured ethanol.
+   */
   export interface Params {
-    readonly agentDid: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly errorReason: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fermentDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly fermentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly fermentRkey: ActionParam.PrimitiveType<'string'>;
-
-    readonly fermentStatus: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputKind: ActionParam.PrimitiveType<'string'>;
+    readonly isIrreversible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly inputRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly outputKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly resultRef: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceFixationDid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly status: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly writeOnlyIrreversible: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Initiates a new ferment run within an active batch, converting glucose to structured ethanol.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: startFermentRun.Params,
       options?: OP,
@@ -182,31 +148,31 @@ export namespace startFermentRun {
 }
 
 /**
+ * Initiates a new ferment run within an active batch, converting glucose to structured ethanol.
  *
- * @param {ActionParam.PrimitiveType<"string">} agentDid
- * @param {ActionParam.PrimitiveType<"string">} batchId
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} errorReason
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fermentDid
- * @param {ActionParam.PrimitiveType<"string">} fermentId
- * @param {ActionParam.PrimitiveType<"string">} fermentRkey
- * @param {ActionParam.PrimitiveType<"string">} fermentStatus
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inputKind
- * @param {ActionParam.PrimitiveType<"string">} inputRef
+ * @param {ActionParam.PrimitiveType<"boolean">} [isIrreversible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} outputKind
- * @param {ActionParam.PrimitiveType<"string">} resultRef
- * @param {ActionParam.PrimitiveType<"string">} sourceFixationDid
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} writeOnlyIrreversible
  */
 export interface startFermentRun extends ActionDefinition<startFermentRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startFermentRun';
-    description: '';
+    description: 'Initiates a new ferment run within an active batch, converting glucose to structured ethanol.';
     displayName: 'Start Ferment Run';
     modifiedEntities: {
       FermentRun: {
