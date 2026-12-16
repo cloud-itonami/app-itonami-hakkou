@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordHakkouGateReceipt {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actor: {
-      displayName: 'Actor';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    dryRunDigest: {
-      displayName: 'DryRunDigest';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,26 +29,14 @@ export namespace recordHakkouGateReceipt {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateCode: {
-      displayName: 'GateCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,8 +47,20 @@ export namespace recordHakkouGateReceipt {
       nullable: false;
       type: 'string';
     };
-    receiptId: {
-      displayName: 'ReceiptId';
+    isFinalized: {
+      displayName: 'IsFinalized';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    receiptDigest: {
+      displayName: 'ReceiptDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,11 +71,17 @@ export namespace recordHakkouGateReceipt {
       nullable: false;
       type: 'timestamp';
     };
-    targetId: {
-      displayName: 'TargetId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -83,44 +89,44 @@ export namespace recordHakkouGateReceipt {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
+  /**
+   * Records an immutable receipt capturing the outcome of a charter gate evaluation.
+   */
   export interface Params {
-    readonly actor: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dryRunDigest: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiptId: ActionParam.PrimitiveType<'string'>;
+    readonly isFinalized: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly receiptDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly targetId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Records an immutable receipt capturing the outcome of a charter gate evaluation.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: recordHakkouGateReceipt.Params,
       options?: OP,
@@ -134,25 +140,30 @@ export namespace recordHakkouGateReceipt {
 }
 
 /**
+ * Records an immutable receipt capturing the outcome of a charter gate evaluation.
  *
- * @param {ActionParam.PrimitiveType<"string">} actor
- * @param {ActionParam.PrimitiveType<"string">} dryRunDigest
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} gateCode
- * @param {ActionParam.PrimitiveType<"string">} gateId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} receiptId
+ * @param {ActionParam.PrimitiveType<"boolean">} isFinalized
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} receiptDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
- * @param {ActionParam.PrimitiveType<"string">} targetId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
  */
 export interface recordHakkouGateReceipt extends ActionDefinition<recordHakkouGateReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordHakkouGateReceipt';
-    description: '';
+    description: 'Records an immutable receipt capturing the outcome of a charter gate evaluation.';
     displayName: 'Record Hakkou Gate Receipt';
     modifiedEntities: {
       HakkouGateReceipt: {

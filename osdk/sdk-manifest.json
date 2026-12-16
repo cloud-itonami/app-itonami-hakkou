@@ -1,19 +1,18 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-hakkou-v1",
-  "ontologyApiName": "cloudItonamiHakkou",
-  "ontologySha256": "2e16c98092f2e5d4aba777f21a8a3666fb2bd5fa7e33c8c325a9888be1980cc0",
-  "ontologyMetadataSha256": "629f4ae0c7284a089de6e67d20bfcff71391f6370eeee915e32fab080dd6bf73",
-  "sdkTreeSha256": "3fc9a6c03a277b2d1311feb6efe65b3c4d721b0b35f006822206b203ee9eb12f",
-  "sdkSha256": "088a25514a0fd9b6c29c29af558502198b75c6ae7b64cb02529b5900b1d99ab1",
-  "fileCount": 19,
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hakkou-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHakkou",
+  "ontologySha256": "8b435b8726d0a8b0804c1e37a475bc06949133694a5d780ce2e147314be8fc25",
+  "ontologyMetadataSha256": "486a19c18f28e5c752d076afc5ec1c941c893ab1fb66ad3578449543fbee402e",
+  "sdkTreeSha256": "9e15d69d17887766240d02c95f85627d0a87c428cebf31a69fff8ab80dd66416",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "1d7b308cda68e47f1b1f5ef3a417611f32a97ffb90ead6dcc224134ab1910f97"
+      "sha256": "da70a3be5068c0047c6b05c0e66263f2bcd300c4cc3d416dae8fcdbeb49d8417"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5684a2ebb9a470ba968b4116d33e7429b00383fb9671366fd6ed49a96f369553"
+      "sha256": "777848ade9dbbadf545a2109779676c2761b97d81baf6b6f9e65a0258d3b3840"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -21,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/evaluateHakkouCharterGate.ts",
-      "sha256": "d336ac5bd1f7f09fd6dd527f142083973c1b52cdccb4642cb49b5b04b9ec24a1"
+      "sha256": "9cb435b56a0ebcbd9e58348c8ed51606afc9d55514c22d4dc5d685c52f6c7a08"
     },
     {
       "path": "sdk/ontology/actions/recordHakkouGateReceipt.ts",
-      "sha256": "4d9034151692f60d0d228bd3b9caff61fffa7850cf52182a029a50ff9a281cf5"
+      "sha256": "303c7dfb7f6d67a79834c74d16e9ff19f21fb564ef9a2f6dba4c7ba4fe2aa604"
     },
     {
       "path": "sdk/ontology/actions/registerFermentationBatch.ts",
-      "sha256": "eaf537a13db479a08c24383cfa8d2a5e9a1d1b63c2dcb7b318029aaeba55640d"
+      "sha256": "a102b1485b07f0de2c42941ba68e5dd9b5373e32b625638164cbe89e0325aabc"
     },
     {
       "path": "sdk/ontology/actions/startFermentRun.ts",
-      "sha256": "4c3f1b23ceb15a2cfe709d8c4075f8269fe292f8f42bdff912d14a162fd4fa22"
+      "sha256": "a9ff8dc9b01db5dbd5df54a11805fbd9398f844617f2aadf84ce625d412e65bd"
     },
     {
       "path": "sdk/ontology/actions/transitionFermentStatus.ts",
-      "sha256": "5d8d6e280c102922176ebc6812187d10edc6d7099f3e77e1fcec3202729b3dcf"
+      "sha256": "52f7f8bebb4fb8fd10681c5c6708053d98827e24305cf21335f6329fde602b27"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -45,39 +44,47 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "d13fccc77cd85964a3e0098499d9487955dd4d178bf1a88cf4a6b59b3488771a"
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
     },
     {
-      "path": "sdk/ontology/interfaces/HakkouGovernedArtifact.ts",
-      "sha256": "c92ea07da59c9cfa3daf16a60c18cd8d28ae89e923c32a8b7e0cc89f06fcbf54"
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "115339c2ae09546cf9ea06c1805c85c5a4b7b7c7b7a351709984564412ba721f"
+      "sha256": "81e7a18031e917ad8ce62c7821d751f918e993dad1ad7a375e3ce64ac33fd684"
     },
     {
       "path": "sdk/ontology/objects/FermentRun.ts",
-      "sha256": "1c8ea31e89a4579d2333d8c30bf4e62db84829c2b5a119392636bc78bdee5538"
+      "sha256": "7fab4fff221771f8e2f5b04389aeea7e68e008f0938d6bd05634dbadc8a773ba"
     },
     {
       "path": "sdk/ontology/objects/FermentationAuditTrail.ts",
-      "sha256": "7c4c184f23e0f86e09d9eba40d6574a24382adb308728672d045bbae2c26b3c7"
+      "sha256": "e5d91bd94ceb2176add9a64cdea2be60eef942c8a8b68577b6f2b253a24361b2"
     },
     {
       "path": "sdk/ontology/objects/FermentationBatch.ts",
-      "sha256": "875d8456a7eb2eecd20e05ecb46b14429bcd1df9e916104e4a5d3e955e802bdf"
+      "sha256": "f435dd660b488cb4770fc4597c6107645c60456940a7e72448c110fd9631e9a5"
     },
     {
       "path": "sdk/ontology/objects/HakkouCharterGate.ts",
-      "sha256": "9ff8f58648c9cc444afee99500fe89bcbd884441a16738e3a8a97fbf7d628ace"
+      "sha256": "f4806e7f25f9d54da8b806d91399955e2623d645a3fd0b4f1a2a19bf94853c42"
     },
     {
       "path": "sdk/ontology/objects/HakkouGateReceipt.ts",
-      "sha256": "2c231ad5ab775d64029799901c4b90d54f597843ea4cfda6e998646b8227cf4e"
+      "sha256": "57a056389295dee2df380943a5d57acfc152d5ea424b305e33f64fa7d07da182"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "268e47c91566a2c3331e223e22ab1510a94773ab9bfe6d7b14e99589ae153f75"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "1ce5e1c51640267ffff527d699afd9a8d0cf4f380b5a016bcb10a64bcb6aaa54"
     },
     {
       "path": "sdk/ontology/objects/VascularFlowLink.ts",
-      "sha256": "17cfe2a96a83b4dbafb5b0f69c035e35264f7e82319b1501dd1d04d6ef5f9ad3"
+      "sha256": "5a11c7e36804e36e7a3280731b4840476e32dcfee6e98e30ff0ef525dbea538e"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FermentRun } from './FermentRun.js';
+import type { FermentationBatch } from './FermentationBatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,44 +17,38 @@ import type {
 
 export namespace VascularFlowLink {
   export type PropertyKeys =
-    | 'crossAppDirectWritePermitted'
-    | 'currentActor'
-    | 'downstreamActor'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'establishedAt'
     | 'executionMode'
-    | 'fermentId'
-    | 'flowId'
+    | 'flowDirection'
+    | 'flowVolume'
     | 'governanceStatus'
-    | 'sourceFixationDid'
-    | 'stageTransition'
-    | 'targetAbsorptionRef'
-    | 'upstreamActor'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'isSealed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly fermentRun: $SingleLinkAccessor<FermentRun>;
+    readonly feedingBatch: $SingleLinkAccessor<FermentationBatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CrossAppDirectWritePermitted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly crossAppDirectWritePermitted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentActor'
+     *   display name: 'CreatedAt'
      */
-    readonly currentActor: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DownstreamActor'
-     */
-    readonly downstreamActor: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,21 +58,33 @@ export namespace VascularFlowLink {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstablishedAt'
+     */
+    readonly establishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FermentId'
+     *   display name: 'FlowDirection'
      */
-    readonly fermentId: $PropType['string'] | undefined;
+    readonly flowDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FlowId'
+     *   display name: 'FlowVolume'
      */
-    readonly flowId: $PropType['string'];
+    readonly flowVolume: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,39 +94,33 @@ export namespace VascularFlowLink {
     /**
      *   property status: active
      *
-     *   display name: 'SourceFixationDid'
+     *   display name: 'IsSealed'
      */
-    readonly sourceFixationDid: $PropType['string'] | undefined;
+    readonly isSealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StageTransition'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stageTransition: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAbsorptionRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetAbsorptionRef: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UpstreamActor'
+     *   display name: 'UpdatedAt'
      */
-    readonly upstreamActor: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -142,16 +142,16 @@ export interface VascularFlowLink extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VascularFlowLink';
-  primaryKeyApiName: 'flowId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VascularFlowLink.ObjectSet;
     props: VascularFlowLink.Props;
     linksType: VascularFlowLink.Links;
     strictProps: VascularFlowLink.StrictProps;
-    requiredProps: 'flowId';
+    requiredProps: 'entityId';
     apiName: 'VascularFlowLink';
-    description: 'Bonsai vascular flow lineage linking upstream koke fixation (glucose), hakkou fermentation, and downstream ki absorption (ethanol) with strict local storage isolation.';
+    description: 'A structural link representing the flow of signal (glucose→ethanol) between fermentation stages in the koke→hakkou→ki pipeline.';
     displayName: 'Vascular Flow Link';
     icon: {
       type: 'blueprint';
@@ -160,36 +160,30 @@ export interface VascularFlowLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fermentRun: $ObjectMetadata.Link<FermentRun, false>;
+      feedingBatch: $ObjectMetadata.Link<FermentationBatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'flowId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CrossAppDirectWritePermitted'
+       *   display name: 'CanonicalTargetId'
        */
-      crossAppDirectWritePermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentActor'
+       *   display name: 'CreatedAt'
        */
-      currentActor: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DownstreamActor'
-       */
-      downstreamActor: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,21 +193,33 @@ export interface VascularFlowLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstablishedAt'
+       */
+      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FermentId'
+       *   display name: 'FlowDirection'
        */
-      fermentId: $PropertyDef<'string', 'nullable', 'single'>;
+      flowDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FlowId'
+       *   display name: 'FlowVolume'
        */
-      flowId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      flowVolume: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,43 +229,37 @@ export interface VascularFlowLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceFixationDid'
+       *   display name: 'IsSealed'
        */
-      sourceFixationDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StageTransition'
+       *   display name: 'OntologyVerificationState'
        */
-      stageTransition: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAbsorptionRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetAbsorptionRef: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UpstreamActor'
+       *   display name: 'UpdatedAt'
        */
-      upstreamActor: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.VascularFlowLink';
     status: 'ACTIVE';
-    titleProperty: 'stageTransition';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +269,7 @@ export const VascularFlowLink = {
   type: 'object',
   apiName: 'VascularFlowLink',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'flowId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VascularFlowLink',

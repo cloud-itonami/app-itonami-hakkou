@@ -18,39 +18,50 @@ import type {
 
 export namespace HakkouCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'evaluatedAt'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'fermentId'
-    | 'gateCode'
-    | 'gateId'
-    | 'gateTitle'
     | 'governanceStatus'
-    | 'invariantSummary'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
     | 'validationDigest'
     | 'verdict';
 
   export interface Links {
-    readonly fermentRun: $SingleLinkAccessor<FermentRun>;
     readonly gateReceipts: HakkouGateReceipt.ObjectSet;
+    readonly requiredByRun: $SingleLinkAccessor<FermentRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,51 +77,33 @@ export namespace HakkouCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentId'
-     */
-    readonly fermentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateTitle'
-     */
-    readonly gateTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +137,16 @@ export interface HakkouCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HakkouCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HakkouCharterGate.ObjectSet;
     props: HakkouCharterGate.Props;
     linksType: HakkouCharterGate.Links;
     strictProps: HakkouCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'HakkouCharterGate';
-    description: 'Fail-closed domain charter gate (HK1-HK7) enforcing irreversible fermentation, ADR-2608130100 Green-Cross zero egress, ADR-0093 Credential Cards isolation, port 8788 isolation, KOTOBA-159 static host-info, vendor pins, and CO2 audit integrity.';
+    description: 'A governance gate that validates whether a ferment run may proceed under the domain charter.';
     displayName: 'Hakkou Charter Gate';
     icon: {
       type: 'blueprint';
@@ -162,31 +155,43 @@ export interface HakkouCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fermentRun: $ObjectMetadata.Link<FermentRun, false>;
       gateReceipts: $ObjectMetadata.Link<HakkouGateReceipt, true>;
+      requiredByRun: $ObjectMetadata.Link<FermentRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,51 +207,33 @@ export interface HakkouCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentId'
-       */
-      fermentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateTitle'
-       */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +249,7 @@ export interface HakkouCharterGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.HakkouCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +259,7 @@ export const HakkouCharterGate = {
   type: 'object',
   apiName: 'HakkouCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HakkouCharterGate',

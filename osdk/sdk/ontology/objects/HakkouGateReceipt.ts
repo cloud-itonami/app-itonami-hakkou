@@ -17,37 +17,37 @@ import type {
 
 export namespace HakkouGateReceipt {
   export type PropertyKeys =
-    | 'actor'
-    | 'dryRunDigest'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
-    | 'gateCode'
-    | 'gateId'
     | 'governanceStatus'
-    | 'receiptId'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'receiptDigest'
     | 'recordedAt'
-    | 'targetId'
-    | 'validationDigest'
-    | 'verdict';
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly charterGate: $SingleLinkAccessor<HakkouCharterGate>;
+    readonly producingGate: $SingleLinkAccessor<HakkouCharterGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Actor'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunDigest'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunDigest: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,27 +57,15 @@ export namespace HakkouGateReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +75,21 @@ export namespace HakkouGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'IsFinalized'
      */
-    readonly receiptId: $PropType['string'];
+    readonly isFinalized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptDigest'
+     */
+    readonly receiptDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,21 +99,21 @@ export namespace HakkouGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +135,16 @@ export interface HakkouGateReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HakkouGateReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HakkouGateReceipt.ObjectSet;
     props: HakkouGateReceipt.Props;
     linksType: HakkouGateReceipt.Links;
     strictProps: HakkouGateReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'HakkouGateReceipt';
-    description: 'Verifiable admission and execution receipt for a Hakkou charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.';
+    description: 'An immutable receipt recording the outcome of a charter gate evaluation.';
     displayName: 'Hakkou Gate Receipt';
     icon: {
       type: 'blueprint';
@@ -153,30 +153,30 @@ export interface HakkouGateReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGate: $ObjectMetadata.Link<HakkouCharterGate, false>;
+      producingGate: $ObjectMetadata.Link<HakkouCharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Actor'
+       *   display name: 'CanonicalTargetId'
        */
-      actor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunDigest'
+       *   display name: 'CreatedAt'
        */
-      dryRunDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,27 +186,15 @@ export interface HakkouGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +204,21 @@ export interface HakkouGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'IsFinalized'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptDigest'
+       */
+      receiptDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,25 +228,25 @@ export interface HakkouGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.HakkouGateReceipt';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +256,7 @@ export const HakkouGateReceipt = {
   type: 'object',
   apiName: 'HakkouGateReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HakkouGateReceipt',

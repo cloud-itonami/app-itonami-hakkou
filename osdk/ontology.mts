@@ -1,24 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  AUDIT_EVENT_KINDS,
-  BATCH_TYPES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  FERMENT_INPUT_KINDS,
-  FERMENT_OUTPUT_KINDS,
-  FERMENT_STATUSES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  HAKKOU_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
+const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -30,477 +23,513 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const hakkouGovernedArtifact = defineInterface({
-  apiName: "HakkouGovernedArtifact",
-  displayName: "Hakkou Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-hakkou (Hakkou 発酵) objects governed under charter gates HK1-HK7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: hakkouGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: FermentationBatch (cloud.itonami.hakkou.batch)
-export const fermentationBatch = defineObject({
+export const objFermentationBatch = defineObject({
   apiName: "FermentationBatch",
   displayName: "Fermentation Batch",
-  pluralDisplayName: "Fermentation Batches",
-  description:
-    "Local fermentation batch record (cloud.itonami.hakkou.batch) stored under itonami.hakkou.v1 with irreversible one-way status progression.",
-  primaryKeyPropertyApiName: "batchId",
-  titlePropertyApiName: "batchId",
+  pluralDisplayName: "Fermentation Batchs",
+  description: "A registered batch of koke-fixed glucose input awaiting or undergoing hakkou fermentation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    batchId: str(),
-    batchDid: str(),
-    batchRkey: str(),
-    batchType: str(),
-    startDate: str(),
-    targetEndDate: str(),
-    batchStatus: str(),
-    irreversibleOneWay: bool(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    batchLabel: str(),
+    inputKind: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 2/6: FermentRun (cloud.itonami.hakkou.ferment)
-export const fermentRun = defineObject({
+export const objFermentRun = defineObject({
   apiName: "FermentRun",
   displayName: "Ferment Run",
   pluralDisplayName: "Ferment Runs",
-  description:
-    "Irreversible write-only fermentation run (cloud.itonami.hakkou.ferment) transforming fixed koke signals (glucose) into structured knowledge (ethanol) for ki absorption.",
-  primaryKeyPropertyApiName: "fermentId",
-  titlePropertyApiName: "fermentId",
+  description: "An individual fermentation execution within a batch, tracking the irreversible conversion of glucose to ethanol.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    fermentId: str(),
-    fermentDid: str(),
-    fermentRkey: str(),
-    batchId: str(),
-    agentDid: str(),
-    inputKind: str(),
-    inputRef: str(),
-    outputKind: str(),
-    fermentStatus: str(),
-    sourceFixationDid: str(),
-    resultRef: str(),
-    errorReason: str(),
-    writeOnlyIrreversible: bool(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    status: str(),
     startedAt: ts(),
+    outputKind: str(),
+    isIrreversible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 3/6: FermentationAuditTrail (immutable CO2 trail)
-export const fermentationAuditTrail = defineObject({
-  apiName: "FermentationAuditTrail",
-  displayName: "Fermentation Audit Trail",
-  pluralDisplayName: "Fermentation Audit Trails",
-  description:
-    "Immutable write-only CO2 audit trail emitted on every Hakkou batch creation, fermentation start, or one-way status transition.",
-  primaryKeyPropertyApiName: "trailId",
-  titlePropertyApiName: "eventKind",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    trailId: str(),
-    fermentId: str(),
-    batchId: str(),
-    eventKind: str(),
-    previousStatus: str(),
-    nextStatus: str(),
-    co2Digest: str(),
-    actorDid: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    emittedAt: ts(),
-  },
-});
-
-// 4/6: VascularFlowLink (koke -> hakkou -> ki)
-export const vascularFlowLink = defineObject({
-  apiName: "VascularFlowLink",
-  displayName: "Vascular Flow Link",
-  pluralDisplayName: "Vascular Flow Links",
-  description:
-    "Bonsai vascular flow lineage linking upstream koke fixation (glucose), hakkou fermentation, and downstream ki absorption (ethanol) with strict local storage isolation.",
-  primaryKeyPropertyApiName: "flowId",
-  titlePropertyApiName: "stageTransition",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    flowId: str(),
-    fermentId: str(),
-    upstreamActor: str(),
-    currentActor: str(),
-    downstreamActor: str(),
-    stageTransition: str(),
-    sourceFixationDid: str(),
-    targetAbsorptionRef: str(),
-    crossAppDirectWritePermitted: bool(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 5/6: HakkouCharterGate (HK1-HK7)
-export const hakkouCharterGate = defineObject({
+export const objHakkouCharterGate = defineObject({
   apiName: "HakkouCharterGate",
   displayName: "Hakkou Charter Gate",
   pluralDisplayName: "Hakkou Charter Gates",
-  description:
-    "Fail-closed domain charter gate (HK1-HK7) enforcing irreversible fermentation, ADR-2608130100 Green-Cross zero egress, ADR-0093 Credential Cards isolation, port 8788 isolation, KOTOBA-159 static host-info, vendor pins, and CO2 audit integrity.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance gate that validates whether a ferment run may proceed under the domain charter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    fermentId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
+    entityId: str(),
     verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
     evaluatedAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: HakkouGateReceipt
-export const hakkouGateReceipt = defineObject({
+export const objHakkouGateReceipt = defineObject({
   apiName: "HakkouGateReceipt",
   displayName: "Hakkou Gate Receipt",
   pluralDisplayName: "Hakkou Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Hakkou charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+  description: "An immutable receipt recording the outcome of a charter gate evaluation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    receiptDigest: str(),
     recordedAt: ts(),
+    isFinalized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// LinkTypes (5 links / 10 directed traversals)
-export const linkBatchToFermentRuns = defineLink({
-  apiName: "batchToFermentRuns",
+export const objFermentationAuditTrail = defineObject({
+  apiName: "FermentationAuditTrail",
+  displayName: "Fermentation Audit Trail",
+  pluralDisplayName: "Fermentation Audit Trails",
+  description: "An append-only audit record capturing state transitions and events within the fermentation pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    eventKind: str(),
+    occurredAt: ts(),
+    actorId: str(),
+    isImmutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objVascularFlowLink = defineObject({
+  apiName: "VascularFlowLink",
+  displayName: "Vascular Flow Link",
+  pluralDisplayName: "Vascular Flow Links",
+  description: "A structural link representing the flow of signal (glucose→ethanol) between fermentation stages in the koke→hakkou→ki pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    flowDirection: str(),
+    flowVolume: dbl(),
+    establishedAt: ts(),
+    isSealed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkBatchContainsFermentRun = defineLink({
+  apiName: "batchContainsFermentRun",
   one: {
-    object: fermentationBatch,
+    object: objFermentationBatch,
     metadata: {
       apiName: "fermentRuns",
-      displayName: "Ferment Run",
-      pluralDisplayName: "Ferment Runs",
+      displayName: "fermentRuns",
+      pluralDisplayName: "fermentRuns",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: fermentRun,
+    object: objFermentRun,
     metadata: {
-      apiName: "batch",
-      displayName: "Batch",
-      pluralDisplayName: "Batches",
+      apiName: "parentBatch",
+      displayName: "parentBatch",
+      pluralDisplayName: "parentBatch",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "batchId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkFermentRunToAuditTrails = defineLink({
-  apiName: "fermentRunToAuditTrails",
+export const linkFermentRunRequiresCharterGate = defineLink({
+  apiName: "fermentRunRequiresCharterGate",
   one: {
-    object: fermentRun,
-    metadata: {
-      apiName: "auditTrails",
-      displayName: "Audit Trail",
-      pluralDisplayName: "Audit Trails",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: fermentationAuditTrail,
-    metadata: {
-      apiName: "fermentRun",
-      displayName: "Ferment Run",
-      pluralDisplayName: "Ferment Runs",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "fermentId",
-});
-
-export const linkFermentRunToVascularFlows = defineLink({
-  apiName: "fermentRunToVascularFlows",
-  one: {
-    object: fermentRun,
-    metadata: {
-      apiName: "vascularFlows",
-      displayName: "Vascular Flow",
-      pluralDisplayName: "Vascular Flows",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: vascularFlowLink,
-    metadata: {
-      apiName: "fermentRun",
-      displayName: "Ferment Run",
-      pluralDisplayName: "Ferment Runs",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "fermentId",
-});
-
-export const linkFermentRunToCharterGates = defineLink({
-  apiName: "fermentRunToCharterGates",
-  one: {
-    object: fermentRun,
+    object: objFermentRun,
     metadata: {
       apiName: "charterGates",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      displayName: "charterGates",
+      pluralDisplayName: "charterGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hakkouCharterGate,
+    object: objHakkouCharterGate,
     metadata: {
-      apiName: "fermentRun",
-      displayName: "Ferment Run",
-      pluralDisplayName: "Ferment Runs",
+      apiName: "requiredByRun",
+      displayName: "requiredByRun",
+      pluralDisplayName: "requiredByRun",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "fermentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCharterGateToGateReceipts = defineLink({
-  apiName: "charterGateToGateReceipts",
+export const linkCharterGateProducesReceipt = defineLink({
+  apiName: "charterGateProducesReceipt",
   one: {
-    object: hakkouCharterGate,
+    object: objHakkouCharterGate,
     metadata: {
       apiName: "gateReceipts",
-      displayName: "Gate Receipt",
-      pluralDisplayName: "Gate Receipts",
+      displayName: "gateReceipts",
+      pluralDisplayName: "gateReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hakkouGateReceipt,
+    object: objHakkouGateReceipt,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      apiName: "producingGate",
+      displayName: "producingGate",
+      pluralDisplayName: "producingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// ActionTypes (5 actions with VALIDATE_ONLY -> VALIDATE_AND_EXECUTE discipline)
+export const linkFermentRunGeneratesAuditTrail = defineLink({
+  apiName: "fermentRunGeneratesAuditTrail",
+  one: {
+    object: objFermentRun,
+    metadata: {
+      apiName: "auditTrails",
+      displayName: "auditTrails",
+      pluralDisplayName: "auditTrails",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFermentationAuditTrail,
+    metadata: {
+      apiName: "generatingRun",
+      displayName: "generatingRun",
+      pluralDisplayName: "generatingRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkBatchFeedsVascularFlow = defineLink({
+  apiName: "batchFeedsVascularFlow",
+  one: {
+    object: objFermentationBatch,
+    metadata: {
+      apiName: "vascularFlowLinks",
+      displayName: "vascularFlowLinks",
+      pluralDisplayName: "vascularFlowLinks",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVascularFlowLink,
+    metadata: {
+      apiName: "feedingBatch",
+      displayName: "feedingBatch",
+      pluralDisplayName: "feedingBatch",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hakkouFermentationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hakkouFermentationGovernedRecords",
+      displayName: "hakkouFermentationGovernedRecords",
+      pluralDisplayName: "hakkouFermentationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFermentationBatch,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hakkouFermentationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hakkouFermentationDomainItems",
+      displayName: "hakkouFermentationDomainItems",
+      pluralDisplayName: "hakkouFermentationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFermentationBatch,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterFermentationBatch = defineCreateObjectAction({
-  objectType: fermentationBatch,
+  objectType: objFermentationBatch,
   apiName: "register-fermentation-batch",
   displayName: "Register Fermentation Batch",
+  description: "Registers a new koke-fixed glucose batch for fermentation processing.",
   status: "active",
   parameterConfiguration: {
-    batchId: requiredStr(),
-    batchDid: requiredStr(),
-    batchRkey: requiredStr(),
-    batchType: requiredChoice(BATCH_TYPES),
-    startDate: requiredStr(),
-    targetEndDate: requiredStr(),
-    batchStatus: requiredChoice(FERMENT_STATUSES),
-    irreversibleOneWay: requiredBool(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    batchLabel: reqStr(),
+    inputKind: reqStr(),
+    registeredAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionStartFermentRun = defineCreateObjectAction({
-  objectType: fermentRun,
+  objectType: objFermentRun,
   apiName: "start-ferment-run",
   displayName: "Start Ferment Run",
+  description: "Initiates a new ferment run within an active batch, converting glucose to structured ethanol.",
   status: "active",
   parameterConfiguration: {
-    fermentId: requiredStr(),
-    fermentDid: requiredStr(),
-    fermentRkey: requiredStr(),
-    batchId: requiredStr(),
-    agentDid: requiredStr(),
-    inputKind: requiredChoice(FERMENT_INPUT_KINDS),
-    inputRef: requiredStr(),
-    outputKind: requiredChoice(FERMENT_OUTPUT_KINDS),
-    fermentStatus: requiredChoice(FERMENT_STATUSES),
-    sourceFixationDid: requiredStr(),
-    resultRef: requiredStr(),
-    errorReason: requiredStr(),
-    writeOnlyIrreversible: requiredBool(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    startedAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    status: reqStr(),
+    startedAt: reqTs(),
+    outputKind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionTransitionFermentStatus = defineCreateObjectAction({
-  objectType: fermentationAuditTrail,
+  objectType: objFermentRun,
   apiName: "transition-ferment-status",
   displayName: "Transition Ferment Status",
+  description: "Updates the status of an in-progress ferment run (e.g. from in-progress to completed or failed).",
   status: "active",
   parameterConfiguration: {
-    trailId: requiredStr(),
-    fermentId: requiredStr(),
-    batchId: requiredStr(),
-    eventKind: requiredChoice(AUDIT_EVENT_KINDS),
-    previousStatus: requiredChoice(FERMENT_STATUSES),
-    nextStatus: requiredChoice(FERMENT_STATUSES),
-    co2Digest: requiredStr(),
-    actorDid: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    emittedAt: requiredTs(),
+    entityId: reqStr(),
+    status: reqStr(),
+    startedAt: reqTs(),
+    outputKind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionEvaluateHakkouCharterGate = defineCreateObjectAction({
-  objectType: hakkouCharterGate,
+  objectType: objHakkouCharterGate,
   apiName: "evaluate-hakkou-charter-gate",
   displayName: "Evaluate Hakkou Charter Gate",
+  description: "Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    fermentId: requiredStr(),
-    gateCode: requiredChoice(HAKKOU_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    verdict: reqStr(),
+    evaluatedAt: reqTs(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordHakkouGateReceipt = defineCreateObjectAction({
-  objectType: hakkouGateReceipt,
+  objectType: objHakkouGateReceipt,
   apiName: "record-hakkou-gate-receipt",
   displayName: "Record Hakkou Gate Receipt",
+  description: "Records an immutable receipt capturing the outcome of a charter gate evaluation.",
   status: "active",
   parameterConfiguration: {
-    receiptId: requiredStr(),
-    gateId: requiredStr(),
-    gateCode: requiredChoice(HAKKOU_CHARTER_GATES),
-    targetId: requiredStr(),
-    actor: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    verdict: requiredChoice(GATE_VERDICTS),
-    dryRunDigest: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    recordedAt: requiredTs(),
+    entityId: reqStr(),
+    receiptDigest: reqStr(),
+    recordedAt: reqTs(),
+    isFinalized: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

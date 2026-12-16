@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateHakkouCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adrReference: {
-      displayName: 'AdrReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     evaluatedAt: {
       displayName: 'EvaluatedAt';
@@ -35,53 +47,35 @@ export namespace evaluateHakkouCharterGate {
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    failureReason: {
-      displayName: 'FailureReason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    fermentId: {
-      displayName: 'FermentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateCode: {
-      displayName: 'GateCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateTitle: {
-      displayName: 'GateTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    invariantSummary: {
-      displayName: 'InvariantSummary';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -97,30 +91,31 @@ export namespace evaluateHakkouCharterGate {
     };
   };
 
+  /**
+   * Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.
+   */
   export interface Params {
-    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly evaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
-
-    readonly failureReason: ActionParam.PrimitiveType<'string'>;
-
-    readonly fermentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateTitle: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invariantSummary: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
@@ -129,6 +124,9 @@ export namespace evaluateHakkouCharterGate {
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateHakkouCharterGate.Params,
       options?: OP,
@@ -142,26 +140,30 @@ export namespace evaluateHakkouCharterGate {
 }
 
 /**
+ * Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.
  *
- * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} evaluatedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} failureReason
- * @param {ActionParam.PrimitiveType<"string">} fermentId
- * @param {ActionParam.PrimitiveType<"string">} gateCode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateTitle
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} invariantSummary
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verdict
  */
 export interface evaluateHakkouCharterGate extends ActionDefinition<evaluateHakkouCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateHakkouCharterGate';
-    description: '';
+    description: 'Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict.';
     displayName: 'Evaluate Hakkou Charter Gate';
     modifiedEntities: {
       HakkouCharterGate: {

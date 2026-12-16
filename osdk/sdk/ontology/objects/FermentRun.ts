@@ -2,9 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FermentationBatch } from './FermentationBatch.js';
-import type { FermentationAuditTrail } from './FermentationAuditTrail.js';
-import type { VascularFlowLink } from './VascularFlowLink.js';
 import type { HakkouCharterGate } from './HakkouCharterGate.js';
+import type { FermentationAuditTrail } from './FermentationAuditTrail.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,46 +19,40 @@ import type {
 
 export namespace FermentRun {
   export type PropertyKeys =
-    | 'agentDid'
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'errorReason'
+    | 'entityId'
     | 'executionMode'
-    | 'fermentDid'
-    | 'fermentId'
-    | 'fermentRkey'
-    | 'fermentStatus'
     | 'governanceStatus'
-    | 'inputKind'
-    | 'inputRef'
+    | 'isIrreversible'
+    | 'ontologyVerificationState'
     | 'outputKind'
-    | 'resultRef'
-    | 'sourceFixationDid'
+    | 'repositoryAnchorId'
     | 'startedAt'
+    | 'status'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'writeOnlyIrreversible';
+    | 'validationDigest';
 
   export interface Links {
     readonly auditTrails: FermentationAuditTrail.ObjectSet;
-    readonly batch: $SingleLinkAccessor<FermentationBatch>;
     readonly charterGates: HakkouCharterGate.ObjectSet;
-    readonly vascularFlows: VascularFlowLink.ObjectSet;
+    readonly parentBatch: $SingleLinkAccessor<FermentationBatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CreatedAt'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +62,9 @@ export namespace FermentRun {
     /**
      *   property status: active
      *
-     *   display name: 'ErrorReason'
+     *   display name: 'EntityId'
      */
-    readonly errorReason: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,45 +74,21 @@ export namespace FermentRun {
     /**
      *   property status: active
      *
-     *   display name: 'FermentDid'
-     */
-    readonly fermentDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentId'
-     */
-    readonly fermentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentRkey'
-     */
-    readonly fermentRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentStatus'
-     */
-    readonly fermentStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputKind'
+     *   display name: 'IsIrreversible'
      */
-    readonly inputKind: $PropType['string'] | undefined;
+    readonly isIrreversible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inputRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,21 +98,21 @@ export namespace FermentRun {
     /**
      *   property status: active
      *
-     *   display name: 'ResultRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resultRef: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceFixationDid'
-     */
-    readonly sourceFixationDid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -156,12 +125,6 @@ export namespace FermentRun {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WriteOnlyIrreversible'
-     */
-    readonly writeOnlyIrreversible: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -183,16 +146,16 @@ export interface FermentRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FermentRun';
-  primaryKeyApiName: 'fermentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FermentRun.ObjectSet;
     props: FermentRun.Props;
     linksType: FermentRun.Links;
     strictProps: FermentRun.StrictProps;
-    requiredProps: 'fermentId';
+    requiredProps: 'entityId';
     apiName: 'FermentRun';
-    description: 'Irreversible write-only fermentation run (cloud.itonami.hakkou.ferment) transforming fixed koke signals (glucose) into structured knowledge (ethanol) for ki absorption.';
+    description: 'An individual fermentation execution within a batch, tracking the irreversible conversion of glucose to ethanol.';
     displayName: 'Ferment Run';
     icon: {
       type: 'blueprint';
@@ -201,33 +164,32 @@ export interface FermentRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HakkouGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       auditTrails: $ObjectMetadata.Link<FermentationAuditTrail, true>;
-      batch: $ObjectMetadata.Link<FermentationBatch, false>;
       charterGates: $ObjectMetadata.Link<HakkouCharterGate, true>;
-      vascularFlows: $ObjectMetadata.Link<VascularFlowLink, true>;
+      parentBatch: $ObjectMetadata.Link<FermentationBatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'fermentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgentDid'
+       *   display name: 'CanonicalTargetId'
        */
-      agentDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CreatedAt'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +199,9 @@ export interface FermentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErrorReason'
+       *   display name: 'EntityId'
        */
-      errorReason: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,45 +211,21 @@ export interface FermentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FermentDid'
-       */
-      fermentDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentId'
-       */
-      fermentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentRkey'
-       */
-      fermentRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentStatus'
-       */
-      fermentStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputKind'
+       *   display name: 'IsIrreversible'
        */
-      inputKind: $PropertyDef<'string', 'nullable', 'single'>;
+      isIrreversible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputRef'
+       *   display name: 'OntologyVerificationState'
        */
-      inputRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -297,21 +235,21 @@ export interface FermentRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResultRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      resultRef: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceFixationDid'
-       */
-      sourceFixationDid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -324,16 +262,10 @@ export interface FermentRun extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WriteOnlyIrreversible'
-       */
-      writeOnlyIrreversible: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.FermentRun';
     status: 'ACTIVE';
-    titleProperty: 'fermentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -343,7 +275,7 @@ export const FermentRun = {
   type: 'object',
   apiName: 'FermentRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'fermentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FermentRun',

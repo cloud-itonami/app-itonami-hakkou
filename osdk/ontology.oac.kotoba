@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hakkou
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hakkoufermentation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-hakkou")
+  (:iri-base "https://itonami.cloud/ns/hakkou-fermentation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :hakkou-fermentation/FermentationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/batchLabel :hakkou-fermentation/inputKind :hakkou-fermentation/registeredAt :hakkou-fermentation/isActive])
+    (:invariant "A koke-fixed signal (glucose) must be registered as a batch before any ferment run can be initiated.")
+    (:meaning "Source"))
+
+  (class :hakkou-fermentation/FermentRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/status :hakkou-fermentation/startedAt :hakkou-fermentation/outputKind :hakkou-fermentation/isIrreversible])
+    (:invariant "The hakkou (fermentation) transformation is irreversible; once a ferment run completes, the glucose input cannot be recovered.")
+    (:meaning "Process"))
+
+  (class :hakkou-fermentation/HakkouCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/verdict :hakkou-fermentation/evaluatedAt :hakkou-fermentation/statusLabel])
+    (:invariant "Structured ethanol output must pass through a vascular flow link before being available for ki absorption.")
+    (:meaning "Sink"))
+
+  (class :hakkou-fermentation/HakkouGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/receiptDigest :hakkou-fermentation/recordedAt :hakkou-fermentation/isFinalized])
+    (:invariant "No ferment run may transition to in-progress status without a charter gate verdict of approved or conditional.")
+    (:meaning "Governance"))
+
+  (class :hakkou-fermentation/FermentationAuditTrail
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/eventKind :hakkou-fermentation/occurredAt :hakkou-fermentation/actorId :hakkou-fermentation/isImmutable])
+    (:invariant "Every audit trail entry must be immutable once recorded; no modification or deletion is permitted.")
+    (:meaning "Integrity"))
+
+  (class :hakkou-fermentation/VascularFlowLink
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hakkou-fermentation/entityId)
+    (:required [:hakkou-fermentation/entityId :hakkou-fermentation/flowDirection :hakkou-fermentation/flowVolume :hakkou-fermentation/establishedAt :hakkou-fermentation/isSealed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A structural link representing the flow of signal (glucose→ethanol) between fermentation stages in the koke→hakkou→ki pipeline."))
+
+  (relation :hakkou-fermentation/batchContainsFermentRun
+    (:from :hakkou-fermentation/FermentationBatch)
+    (:to :hakkou-fermentation/FermentRun)
+    (:foreign-key :hakkou-fermentation/entityId))
+
+  (relation :hakkou-fermentation/fermentRunRequiresCharterGate
+    (:from :hakkou-fermentation/FermentRun)
+    (:to :hakkou-fermentation/HakkouCharterGate)
+    (:foreign-key :hakkou-fermentation/entityId))
+
+  (relation :hakkou-fermentation/charterGateProducesReceipt
+    (:from :hakkou-fermentation/HakkouCharterGate)
+    (:to :hakkou-fermentation/HakkouGateReceipt)
+    (:foreign-key :hakkou-fermentation/entityId))
+
+  (relation :hakkou-fermentation/fermentRunGeneratesAuditTrail
+    (:from :hakkou-fermentation/FermentRun)
+    (:to :hakkou-fermentation/FermentationAuditTrail)
+    (:foreign-key :hakkou-fermentation/entityId))
+
+  (relation :hakkou-fermentation/batchFeedsVascularFlow
+    (:from :hakkou-fermentation/FermentationBatch)
+    (:to :hakkou-fermentation/VascularFlowLink)
+    (:foreign-key :hakkou-fermentation/entityId))
+
+  (cross-relation :hakkou-fermentation/hakkouFermentationToRepositoryAnchor
+    (:from :hakkou-fermentation/FermentationBatch)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hakkou-fermentation/repositoryAnchorId))
+
+  (cross-relation :hakkou-fermentation/hakkouFermentationToCanonicalParent
+    (:from :hakkou-fermentation/FermentationBatch)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hakkou-fermentation/canonicalTargetId))
+
+  (action :hakkou-fermentation/register-fermentation-batch
+    (:target :hakkou-fermentation/FermentationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new koke-fixed glucose batch for fermentation processing."))
+
+  (action :hakkou-fermentation/start-ferment-run
+    (:target :hakkou-fermentation/FermentRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new ferment run within an active batch, converting glucose to structured ethanol."))
+
+  (action :hakkou-fermentation/transition-ferment-status
+    (:target :hakkou-fermentation/FermentRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the status of an in-progress ferment run (e.g. from in-progress to completed or failed)."))
+
+  (action :hakkou-fermentation/evaluate-hakkou-charter-gate
+    (:target :hakkou-fermentation/HakkouCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a ferment run satisfies the domain charter requirements and produces a verdict."))
+
+  (action :hakkou-fermentation/record-hakkou-gate-receipt
+    (:target :hakkou-fermentation/HakkouGateReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable receipt capturing the outcome of a charter gate evaluation."))
+
+)
