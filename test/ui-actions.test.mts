@@ -1,19 +1,26 @@
 // Drives the actions exactly as the page does: app-def.js action -> run(store, input).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { app } from "../dist/app-def.js";
-import { LocalStore } from "../dist/local-store.js";
 
 type Result = Record<string, any>;
+interface AppAction {
+  name: string;
+  fields: Array<{ name: string }>;
+  run: (store: unknown, input: unknown) => Promise<Result>;
+}
+
+const dist = (file: string) => import(new URL(`../dist/${file}`, import.meta.url).href);
+const { app } = (await dist("app-def.js")) as { app: { actions: AppAction[] } };
+const { LocalStore } = (await dist("local-store.js")) as { LocalStore: new (o: { did: string }) => unknown };
 
 function page() {
   const store = new LocalStore({ did: "did:example:t" });
   return async (name: string, input: Record<string, unknown>): Promise<Result> => {
-    const action = app.actions.find((a: { name: string }) => a.name === name);
+    const action = app.actions.find((a) => a.name === name);
     assert.ok(action, `no action ${name}`);
-    const fields = action.fields.map((f: { name: string }) => f.name);
+    const fields = action.fields.map((f) => f.name);
     for (const key of Object.keys(input)) assert.ok(fields.includes(key), `${name} has no field ${key}`);
-    return (action.run as (s: unknown, i: unknown) => Promise<Result>)(store, input);
+    return action.run(store, input);
   };
 }
 
