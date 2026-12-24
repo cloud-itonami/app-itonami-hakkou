@@ -3,7 +3,7 @@ import { expect } from "./expect.mts";
 import { LocalStore } from "../dist/local-store.js";
 import {
   registerBatch,
-  updateFermentStatus,
+  updateBatchStatus,
   getBatch,
   listBatches,
 } from "../dist/domain/index.js";
@@ -44,7 +44,7 @@ describe("hakkou kotoba", () => {
     });
   });
 
-  describe("updateFermentStatus", () => {
+  describe("updateBatchStatus", () => {
     beforeEach(async () => {
       await registerBatch(e, {
         batchId: "batch-2024-001",
@@ -55,7 +55,7 @@ describe("hakkou kotoba", () => {
     });
 
     it("transitions batch from pending to running", async () => {
-      const result = await updateFermentStatus(e, {
+      const result = await updateBatchStatus(e, {
         statusUpdateId: "update-1",
         batchId: "batch-2024-001",
         newStatus: "running",
@@ -67,13 +67,13 @@ describe("hakkou kotoba", () => {
     });
 
     it("transitions batch from running to done", async () => {
-      await updateFermentStatus(e, {
+      await updateBatchStatus(e, {
         statusUpdateId: "update-1",
         batchId: "batch-2024-001",
         newStatus: "running",
       });
 
-      const result = await updateFermentStatus(e, {
+      const result = await updateBatchStatus(e, {
         statusUpdateId: "update-2",
         batchId: "batch-2024-001",
         newStatus: "done",
@@ -85,7 +85,7 @@ describe("hakkou kotoba", () => {
     });
 
     it("rejects invalid status transitions", async () => {
-      const result = await updateFermentStatus(e, {
+      const result = await updateBatchStatus(e, {
         statusUpdateId: "update-invalid",
         batchId: "batch-2024-001",
         newStatus: "invalid-status",

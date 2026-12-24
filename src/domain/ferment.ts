@@ -16,6 +16,7 @@ import {
   fermentRkey,
   type FermentRunRecord,
   type FermentRunView,
+  type FermentStatus,
   type GetFermentInput,
   type GetFermentOutput,
   type StartFermentInput,
@@ -25,6 +26,13 @@ import {
 } from "./types.js";
 
 const FERMENT_COLLECTION = "cloud.itonami.hakkou.ferment";
+
+const STATUS_TRANSITIONS: Record<FermentStatus, FermentStatus[]> = {
+  pending: ["running"],
+  running: ["done", "failed"],
+  done: [],
+  failed: [],
+};
 
 export async function startFerment(
   e: LocalStore,
@@ -106,12 +114,19 @@ export async function updateFermentStatus(
   if (!input.fermentId || !input.status) {
     return { status: "rejected", error: "missingRequiredFields" };
   }
+  if (!Object.hasOwn(STATUS_TRANSITIONS, input.status)) {
+    return { status: "rejected", error: "invalidStatus" };
+  }
   const rkey = fermentRkey(input.fermentId);
   const resp = await e
     .read<FermentRunRecord>({ collection: FERMENT_COLLECTION, rkey })
     .catch(() => ({ records: [] }));
   const existing = resp.records[0]?.value;
-  if (!existing) return { status: "fermentNotFound" };
+  // The record key is a slug, so a different id can reach the same record.
+  if (existing?.fermentId !== input.fermentId) return { status: "fermentNotFound" };
+  if (!STATUS_TRANSITIONS[existing.status].includes(input.status)) {
+    return { status: "rejected", error: "invalidStatusTransition" };
+  }
   const now = new Date().toISOString();
   const merged: FermentRunRecord = {
     ...existing,

@@ -4,7 +4,7 @@
  *   registerBatch        — create a fermentation batch record
  *   getBatch             — retrieve batch by ID
  *   listBatches          — list batches with optional filter
- *   updateFermentStatus  — helper: transition batch status
+ *   updateBatchStatus    — helper: transition batch status
  */
 
 import type { LocalStore } from "../local-store.js";
@@ -138,7 +138,7 @@ export async function listBatches(
   return { items };
 }
 
-export async function updateFermentStatus(
+export async function updateBatchStatus(
   e: LocalStore,
   input: UpdateBatchStatusInput
 ): Promise<UpdateBatchStatusOutput> {
@@ -158,7 +158,8 @@ export async function updateFermentStatus(
     .catch(() => ({ records: [] }));
 
   const existing = resp.records[0]?.value;
-  if (!existing) {
+  // The record key is a slug, so a different id can reach the same record.
+  if (existing?.batchId !== input.batchId) {
     return { status: "rejected", error: "batchNotFound" };
   }
 
