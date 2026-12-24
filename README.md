@@ -11,9 +11,10 @@ Tauri **3.0.0-alpha.6** の独立 app（`tauri-runtime-wry`、OS の WebView）�
 | バッチを登録 (registerBatch) | — |
 | バッチを見る (getBatch) | — |
 | バッチ一覧 (listBatches) | — |
-| 発酵の状態を更新 (updateFermentStatus) | — |
+| バッチの状態を更新 (updateBatchStatus) | pending → running → done / failed の順にだけ進みます。 |
 | 発酵を始める (startFerment) | — |
 | 発酵を見る (getFerment) | — |
+| 発酵の状態を更新 (updateFermentStatus) | 「発酵を始める」で作った発酵の状態です。pending → running → done / failed の順にだけ進みます。 |
 
 記録（collection）: `cloud.itonami.hakkou.batch`、`cloud.itonami.hakkou.ferment`
 

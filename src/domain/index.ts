@@ -13,11 +13,11 @@ export * from "./types.js";
 export {
   startFerment,
   getFerment,
-  updateFermentStatus as updateFermentStatusForFerment,
+  updateFermentStatus,
 } from "./ferment.js";
 export {
   registerBatch,
   getBatch,
   listBatches,
-  updateFermentStatus,
+  updateBatchStatus,
 } from "./batches.js";

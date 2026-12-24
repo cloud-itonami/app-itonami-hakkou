@@ -24,7 +24,7 @@ pending → running → done
               ↘ failed
 ```
 
-Each transition is driven by the LangServer pod via `updateFermentStatus`.
+`updateFermentStatus` moves a ferment and `updateBatchStatus` moves a batch. Both refuse any other transition.
 
 ## Authority-chain DIDs
 
